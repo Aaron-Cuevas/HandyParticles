@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Partículas 3D + Mano</title>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.182.0/build/three.module.js"
+    }
+  }
+  </script>
+
+  <style>
+    html, body { margin:0; height:100%; background:#05060a; overflow:hidden; }
+    #hud{
+      position:fixed; left:12px; top:12px; z-index:10;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size:12px; line-height:1.35;
+      color:rgba(240,240,255,.92);
+      background:rgba(10,12,20,.55);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:10px;
+      padding:10px 12px;
+      max-width:390px;
+      user-select:none;
+      backdrop-filter: blur(6px);
+    }
+    #hud b { font-weight:700; }
+    #hud .dim { opacity:.75; }
+    #hud .warn{ color:#ffd2a6; }
+    #hud .ok{ color:#b8ffd6; }
+    #video{
+      position:fixed; right:12px; bottom:12px; width:220px;
+      transform:scaleX(-1);
+      opacity:0.0;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      z-index:9;
+    }
+    #overlayCanvas{
+      position:fixed; right:12px; bottom:12px; width:220px; height:165px;
+      transform:scaleX(-1);
+      opacity:0.0;
+      z-index:9;
+      pointer-events:none;
+    }
+    canvas{ display:block; }
+  </style>
+</head>
+
+<body>
+  <div id="hud">
+    <div><b>Plantilla:</b> <span id="tpl">—</span></div>
+    <div><b>Efecto:</b> <span id="fx">—</span></div>
+    <div><b>Marca:</b> <span id="brand">—</span></div>
+    <div><b>Escala:</b> <span id="scale">—</span></div>
+    <div><b>Color:</b> <span id="col">—</span></div>
+    <div><b>Mano:</b> <span id="hand">—</span></div>
+    <hr style="border:0;border-top:1px solid rgba(255,255,255,.12);margin:8px 0;">
+    <div class="dim">
+      <b>Teclas</b><br>
+      • V cámara<br>
+      • ←/→ plantilla<br>
+      • B marca<br>
+      • Espacio explosión<br>
+      • +/- escala<br>
+      • [ ] tamaño partícula
+    </div>
+    <div id="status" class="warn" style="margin-top:8px;">Iniciando…</div>
+  </div>
+
+  <video id="video" playsinline></video>
+  <canvas id="overlayCanvas"></canvas>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
